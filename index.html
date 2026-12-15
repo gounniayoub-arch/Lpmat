@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site du LPMAT</title>
+<meta name="claude:search" content="Site web du laboratoire de physique des matériaux avancés et thermique, laboratoire de recherche universitaire : accueil, équipes, enseignants-chercheurs, doctorants, publications scientifiques, séminaires et événements. On parcourt les membres, on filtre les publications par année et par type, on consulte l'agenda des séminaires. Style institutionnel moderne, bandeau bleu pétrole avec une multicouche magnétique illustrée et accents corail.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1c26);--ink:light-dark(#10232e,#e8f1f3);--mute:light-dark(#4f6672,#9fb4bd);--deep:#0b3b4f;--deep2:#082c3b;--pale:light-dark(#e4f0f2,#12303d);--line:light-dark(#d5e3e7,#21424f);--acc:#ff6b4a;--card:light-dark(#fff,#0f2531)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:800}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:66ch;margin:0 0 28px}
+.note{font-size:13px;color:var(--mute)}
+button,select,input{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--deep2);color:#fff;padding-inline:max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px Manrope,sans-serif;text-decoration:none;color:#fff;margin-right:auto}
+.logo svg{flex:none}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;color:#cfe3e8;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:#ffffff14;color:#fff}
+nav a[aria-current]{color:#fff;box-shadow:inset 0 -3px 0 var(--acc)}
+@media(max-width:820px){header .wrap{padding-block:8px}nav{width:100%;order:3}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#accueil"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#ff6b4a"/><circle cx="11" cy="12" r="3.2" fill="#fff"/><circle cx="23" cy="11" r="2.6" fill="#fff"/><circle cx="18" cy="23" r="3.6" fill="#fff"/><path d="M11 12 23 11 18 23Z" fill="none" stroke="#fff" stroke-width="1.6"/></svg>LPMAT</a>
+  <nav id="nav" aria-label="Navigation principale">
+    <a href="#accueil">Accueil</a><a href="#membres">Membres</a><a href="#doctorants">Doctorants</a><a href="#publications">Publications</a><a href="#seminaires">Séminaires</a><a href="#evenements">Événements</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<style>
+#accueil{background:var(--deep);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.05}
+.hero p{color:#cfe3e8;font-size:17px;max-width:52ch}
+.hero .note{color:#9fc3cc}
+.figs{display:flex;flex-wrap:wrap;gap:12px 32px;margin:26px 0 8px;padding-top:20px;border-top:1px solid #ffffff2a}
+.figs b{display:block;font:800 clamp(30px,4vw,40px) Manrope,sans-serif;color:#fff}
+.figs span{color:#9fc3cc;font-size:14px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--acc);color:#1b0b06;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff66}
+#net{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style>
+<section id="accueil" class="band"><div class="wrap hero">
+  <div>
+    <h1>Laboratoire de Physique des Matériaux Avancés et Thermique</h1>
+    <p>Le LPMAT rassemble seize enseignants-chercheurs et leurs doctorants au Département de Physique de la Faculté des Sciences Aïn Chock, Université Hassan II de Casablanca. Il est organisé en quatre équipes de recherche, dont les travaux portent notamment sur le magnétisme et les couches minces, les matériaux pour l'énergie et les transferts thermiques.</p>
+    <div class="figs" id="figs"></div>
+    <div class="cta"><a class="btn" href="#membres">Les membres</a><a class="btn ghost" href="#publications">Production scientifique</a></div>
+  </div>
+  <svg id="net" viewBox="0 0 560 440" role="img" aria-label="Multicouche magnétique traversée par un flux de chaleur"></svg>
+</div></section>
+
+<style>
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.team{background:var(--pale);border-radius:16px;padding:22px}
+.team .dot{width:14px;height:14px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:-1px}
+.team p{color:var(--mute);margin:.3em 0 .8em}
+.team small{font-weight:600}
+@media(max-width:820px){.teams{grid-template-columns:1fr}}
+</style>
+<section class="band" id="equipes"><div class="wrap">
+  <h2>Quatre équipes de recherche</h2>
+  <p class="lead">Intitulés provisoires, déduits des publications : noms officiels des équipes et responsables à confirmer.</p>
+  <div class="teams" id="teams"></div>
+</div></section>
+
+<style>
+#membres{background:var(--pale)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;align-items:center}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.search{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px;max-width:340px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.mem{background:var(--card);border-radius:14px;padding:18px;display:flex;gap:14px;align-items:flex-start;border:0;text-align:left;color:var(--ink);cursor:pointer;width:100%;box-shadow:0 1px 0 var(--line)}
+.mem:hover{box-shadow:0 0 0 2px var(--deep)}
+.av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 18px Manrope,sans-serif;color:#fff}
+.mem b{display:block;font-size:16px}
+.mem span{display:block;font-size:14px;color:var(--mute)}
+.mem i{font-style:normal;font-size:13px;font-weight:600}
+.mem.ph{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);cursor:default;color:var(--mute)}.mem.ph .av{background:var(--line);color:var(--mute)}
+.empty{background:var(--card);border-radius:14px;padding:22px;border:1.5px dashed var(--line)}.empty p{margin:.3em 0;color:var(--mute)}
+</style>
+<section class="band" id="membres"><div class="wrap">
+  <h2>Enseignants-chercheurs</h2>
+  <p class="lead">Seize enseignants-chercheurs. Touchez un nom pour voir son profil et ses doctorants.</p>
+  <div class="bar" id="mfil"></div>
+  <div class="grid" id="mgrid"></div>
+  <p class="note" style="margin-top:16px">Membres trouvés sur ResearchGate ; grades et liste complète à fournir par le laboratoire.</p>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--pale)}
+.split{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:32px;align-items:start}
+.side{background:var(--pale);border-radius:16px;padding:22px}
+.row{display:grid;grid-template-columns:5ch minmax(0,1fr) 3ch;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.row div{height:14px;border-radius:7px;background:var(--deep)}
+:root[data-theme=dark] .row div{background:#5fb3c8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .row div{background:#5fb3c8}}
+.row div.hl{background:var(--acc)}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+</style>
+<section class="band" id="doctorants"><div class="wrap split">
+  <div>
+    <h2>Doctorants</h2>
+    <p class="lead">Les thèses en cours au laboratoire, avec leur directeur et l'année de première inscription.</p>
+    <div class="bar"><input class="search" id="dq" type="search" placeholder="Rechercher un doctorant ou un sujet" aria-label="Rechercher un doctorant"></div>
+    <table class="stack"><thead><tr><th>Doctorant</th><th>Sujet de thèse</th><th>Directeur</th><th>Inscription</th></tr></thead><tbody id="dtab"></tbody></table>
+    <p class="note">Liste incomplète : sujets et directeurs à confirmer.</p>
+  </div>
+  <aside class="side">
+    <h3>Doctorants par année d'inscription</h3>
+    <div id="dbars"></div>
+  </aside>
+</div></section>
+
+<style>
+#publications{background:var(--pale)}
+.pub{background:var(--card);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+.pub b{display:block;font-size:17px;line-height:1.35;margin-bottom:4px}
+.pub p{margin:0;color:var(--mute);font-size:15px}
+.pub .tag{background:var(--pale);margin-right:6px}
+.pub .y{color:var(--acc);font-weight:700}
+select{min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.cnt{font-size:14px;color:var(--mute);margin:-8px 0 14px}
+</style>
+<section class="band" id="publications"><div class="wrap split">
+  <div>
+    <h2>Production scientifique</h2>
+    <p class="lead">Articles de revues, communications, chapitres d'ouvrages et brevets des membres du laboratoire.</p>
+    <div class="bar">
+      <input class="search" id="pq" type="search" placeholder="Titre, auteur, revue" aria-label="Rechercher une publication">
+      <select id="py" aria-label="Année"></select>
+      <select id="pt" aria-label="Type"></select>
+    </div>
+    <p class="cnt" id="pcnt"></p>
+    <div id="plist"></div>
+    
+  </div>
+  <aside class="side">
+    <h3>Publications par année</h3>
+    <div id="pbars"></div>
+    <h3 style="margin-top:24px">Par type</h3>
+    <div id="tbars"></div>
+  </aside>
+</div></section>
+
+<style>
+.next{background:var(--deep);color:#fff;border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-bottom:28px}
+.date{background:var(--acc);color:#1b0b06;border-radius:14px;padding:12px 18px;text-align:center;font-family:Manrope,sans-serif}
+.date b{display:block;font-size:38px;line-height:1}
+.date span{font-weight:700;font-size:15px}
+.next h3{font-size:clamp(20px,2.4vw,26px)}
+.next p{margin:0;color:#cfe3e8}
+.list{display:grid;gap:0}
+.item{display:grid;grid-template-columns:9ch minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item time{font-weight:700;color:var(--mute);font-size:15px}
+.item b{display:block}
+.item span{color:var(--mute);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.next{grid-template-columns:1fr}}
+</style>
+<section class="band" id="seminaires"><div class="wrap">
+  <h2>Séminaires du laboratoire</h2>
+  <p class="lead">Un séminaire par mois (jour, heure et salle à confirmer), ouvert aux étudiants de master et aux collègues.</p>
+  <div id="snext"></div>
+  <div class="cols">
+    <div><h3>À venir</h3><div class="list" id="sup"></div></div>
+    <div><h3>Passés</h3><div class="list" id="spast"></div></div>
+  </div>
+  <p class="note" style="margin-top:16px">Programme d'exemple, à remplacer par le vrai calendrier.</p>
+</div></section>
+
+<style>
+#evenements{background:var(--pale)}
+.ev{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ev svg{display:block;width:100%;height:auto}
+.ev div{padding:18px}
+.ev p{color:var(--mute);margin:.3em 0 0;font-size:15px}
+.ev .tag{background:var(--pale)}
+</style>
+<section class="band" id="evenements"><div class="wrap">
+  <h2>Événements</h2>
+  <p class="lead">Colloques, journées doctorales, soutenances et écoles d'été organisés ou co-organisés par le laboratoire.</p>
+  <div class="grid" id="evs"></div>
+  <p class="note" style="margin-top:16px">Événements d'exemple, à remplacer.</p>
+</div></section>
+
+<style>
+#contact .cols p{margin:.2em 0}
+#contact dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px}
+#contact dt{color:var(--mute)}
+#contact dd{margin:0;font-weight:500}
+footer{background:var(--deep2);color:#9fc3cc;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<section class="band" id="contact"><div class="wrap cols">
+  <div>
+    <h2>Contact</h2>
+    <p class="lead">Pour une candidature en thèse, une collaboration ou une demande de séminaire, écrivez au secrétariat du laboratoire.</p>
+  </div>
+  <dl>
+    <dt>Directeur</dt><dd id="cdir"></dd>
+    <dt>Adresse</dt><dd>Département de Physique, Faculté des Sciences Aïn Chock, Université Hassan II de Casablanca, B.P. 5366 Mâarif, route d'El Jadida km 8, Casablanca</dd>
+    <dt>Courriel</dt><dd>à compléter</dd>
+    <dt>Téléphone</dt><dd>à compléter</dd>
+  </dl>
+</div></section>
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>© 2026 LPMAT · FSAC · Université Hassan II de Casablanca</span><span>Version de travail</span></div></footer>
+
+<style>
+dialog{border:0;border-radius:18px;padding:0;max-width:min(640px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0007}
+dialog::backdrop{background:#04141c99}
+.dh{background:var(--deep);color:#fff;padding:22px;display:flex;gap:16px;align-items:center}
+.dh p{margin:0;color:#cfe3e8}
+.db{padding:22px;max-height:60vh;overflow:auto}
+.db ul{padding-left:18px;margin:.3em 0 1.2em}
+.x{margin-left:auto;align-self:flex-start;background:#ffffff1f;color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer;flex:none}
+</style>
+<dialog id="dlg" aria-labelledby="dname"></dialog>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== DONNÉES DU LABORATOIRE ===== */
+const TEAMS=[
+ {id:'A',name:'Magnétisme et couches minces',color:'#ff6b4a',desc:'Multicouches magnétiques, hexaferrites de type M, manganites, effet magnétocalorique.'},
+ {id:'B',name:'Matériaux pour l\'énergie',color:'#3fb6c9',desc:'Matériaux pour batteries sodium-ion, hydrures pour le stockage de l\'hydrogène, verres et propriétés optiques.'},
+ {id:'C',name:'Thermique et transferts',color:'#f4c95d',desc:'Convection naturelle, transferts thermiques, simulation numérique validée par l\'expérience.'},
+ {id:'D',name:'Quatrième équipe',color:'#9fd3df',desc:'Intitulé et thématiques à compléter.'}];
+/* [id, nom, grade, axe, thématique, directeur] — compléter jusqu'à 16 */
+const M=[
+ ['m1','Reda Moubah','Directeur du laboratoire','A','Magnétisme, couches minces',true],
+ ['m2','Hassan Lassri','Grade à compléter','A','Matériaux magnétiques, couches minces'],
+ ['m3','Z. Yamkane','Grade à compléter','A','Hexaferrites, composites oxydes'],
+ ['m5','Meryem Moutatouia','Grade à compléter','B','Verres phosphatés, pérovskites'],
+ ['m6','Mustapha El Alami','Grade à compléter','C','Thermique, convection naturelle']
+].map(([id,name,grade,team,dom,dir])=>({id,name,grade,team,dom,dir}));
+const TOTAL=16;
+/* [nom, sujet, id du directeur ou '', année d'inscription ou ''] */
+const D=[
+ ['Mohamed Sadik','Hexaferrites de calcium substituées au lanthane (à confirmer)','',''],
+ ['Soukaina Elkhouad','Hexaferrites de type M à forte coercivité (à confirmer)','','']
+].map(([name,sub,dir,year])=>({name,sub,dir,year}));
+/* [titre, [ids des auteurs membres], revue, année, type] */
+const P=[];
+const S=[
+ ['2026-11-19','Couches minces magnétiques : élaboration et caractérisation','Intervenant à confirmer'],
+ ['2026-12-17','Transferts thermiques en convection naturelle','Intervenant à confirmer'],
+ ['2027-01-21','Matériaux d\'électrode pour batteries sodium-ion','Intervenant à confirmer'],
+ ['2027-02-18','Calculs ab initio pour le stockage de l\'hydrogène','Intervenant à confirmer']
+].map(([d,t,who])=>({d,t,who}));
+const E=[
+ ['2027-04-22','Colloque','Journées scientifiques du LPMAT','Présentation des travaux des trois axes et conférences invitées.'],
+ ['2027-02-05','Journée doctorale','Journée des doctorants','Chaque doctorant présente l\'avancement de sa thèse.']
+].map(([d,k,t,x])=>({d,k,t,x}));
+/* ===== FIN DES DONNÉES ===== */
+
+const byId=Object.fromEntries(M.map(m=>[m.id,m]));
+const team=id=>TEAMS.find(t=>t.id===id);
+const ini=n=>n.replace(/\./g,'').split(' ').filter(w=>w.length>0).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const fd=s=>{const d=pd(s);return d.getDate()+' '+MO[d.getMonth()]+' '+d.getFullYear()};
+const $=id=>document.getElementById(id);
+const dirName=id=>byId[id]?byId[id].name:'à compléter';
+
+$('figs').innerHTML=[[TOTAL,'enseignants-chercheurs'],[TEAMS.length,'équipes de recherche'],['FSAC','Université Hassan II']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+$('cdir').textContent='Pr. '+(M.find(m=>m.dir)||M[0]).name;
+
+/* illustration : multicouche et flux de chaleur */
+{
+ const P2=(x,y)=>x+','+y;
+ let s='<defs><radialGradient id="g" cx="50%" cy="40%"><stop offset="0" stop-color="#1a6680"/><stop offset="1" stop-color="#0b3b4f"/></radialGradient><linearGradient id="h" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6b4a"/><stop offset="1" stop-color="#f4c95d" stop-opacity="0"/></linearGradient></defs>';
+ s+='<circle cx="280" cy="220" r="212" fill="url(#g)"/>';
+ s+='<ellipse cx="270" cy="372" rx="190" ry="30" fill="#04141c" opacity=".35"/>';
+ const L=[['#2a5566','#1d4352','#163745'],['#ff8a6e','#ff6b4a','#d9553a'],['#cfe3e8','#a9c9d1','#8fb4be'],['#ff8a6e','#ff6b4a','#d9553a'],['#cfe3e8','#a9c9d1','#8fb4be'],['#ff8a6e','#ff6b4a','#d9553a']];
+ const th=[40,18,14,18,14,18];
+ let y=290;const tops=[];
+ for(let i=0;i<L.length;i++){y-=th[i];tops.push([y,th[i]])}
+ for(let i=0;i<L.length;i++){const[yy,t]=tops[i],[top,lf,rt]=L[i];
+  const l=[90,yy],bk=[270,yy-78],r=[450,yy],f=[270,yy+78];
+  s+=`<polygon points="${P2(...l)} ${P2(...f)} ${P2(f[0],f[1]+t)} ${P2(l[0],l[1]+t)}" fill="${lf}"/>`;
+  s+=`<polygon points="${P2(...f)} ${P2(...r)} ${P2(r[0],r[1]+t)} ${P2(f[0],f[1]+t)}" fill="${rt}"/>`;
+  s+=`<polygon points="${P2(...l)} ${P2(...bk)} ${P2(...r)} ${P2(...f)}" fill="${top}"/>`;
+ }
+ const[yt]=tops[tops.length-1];
+ for(let u=.2;u<.9;u+=.2)for(let v=.2;v<.9;v+=.2){const x=90+u*180+v*180,yy=yt-u*78+v*78;
+  s+=`<g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"><path d="M${x} ${yy} v-30"/><path d="M${x-6} ${yy-23} l6 -8 l6 8"/></g><circle cx="${x}" cy="${yy}" r="3.5" fill="#fff"/>`}
+ for(let k=0;k<3;k++){const x=478+k*20;s+=`<path d="M${x} 330 q12 -20 0 -40 t0 -40 t0 -40 t0 -40 t0 -40" stroke="url(#h)" stroke-width="5" fill="none" stroke-linecap="round"/>`}
+ s+='<g font-family="Inter,sans-serif" font-size="13" fill="#cfe3e8"><text x="18" y="70">spins alignés</text><path d="M70 78 L150 150" stroke="#cfe3e8" stroke-width="1"/><text x="20" y="318">substrat</text><path d="M75 312 L118 300" stroke="#cfe3e8" stroke-width="1"/><text x="20" y="262">couches</text><text x="20" y="278">magnétiques</text><path d="M100 262 L125 238" stroke="#cfe3e8" stroke-width="1"/><text x="452" y="352" text-anchor="start">flux de chaleur</text></g>';
+ $('net').innerHTML=s;
+}
+
+/* axes */
+$('teams').innerHTML=TEAMS.map(t=>{const ms=M.filter(m=>m.team===t.id);
+ return `<div class="team"><h3><span class="dot" style="background:${t.color}"></span>${esc(t.name)}</h3><p>${esc(t.desc)}</p><small>${ms.length?esc(ms.map(m=>m.name).join(', ')):'Membres à préciser'}</small></div>`}).join('');
+
+/* membres */
+let mf='all';
+const drawM=()=>{const ms=M.filter(m=>mf==='all'||m.team===mf);
+ let h=ms.map(m=>{const t=team(m.team);return `<button class="mem" data-id="${esc(m.id)}"><span class="av" style="background:${t.color};color:${/[CD]/.test(m.team)?'#10232e':'#fff'}">${esc(ini(m.name))}</span><span><b>Pr. ${esc(m.name)}</b><span>${esc(m.grade)}</span><span>${esc(m.dom)}</span><i style="color:var(--mute)">${esc(t.name)}</i></span></button>`}).join('');
+ if(mf==='all')for(let i=M.length;i<TOTAL;i++)h+=`<div class="mem ph"><span class="av">?</span><span><b>Membre ${i+1}</b><span>Nom, grade et thématique à ajouter</span></span></div>`;
+ $('mgrid').innerHTML=h};
+$('mfil').innerHTML=[['all','Tous'],...TEAMS.map(t=>[t.id,t.name])].map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${v==='all'}">${esc(l)}</button>`).join('');
+$('mfil').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;mf=b.dataset.v;$('mfil').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawM()});
+drawM();
+const dlg=$('dlg');
+$('mgrid').addEventListener('click',e=>{const b=e.target.closest('button.mem');if(!b)return;const m=byId[b.dataset.id],t=team(m.team);
+ const ds=D.filter(d=>d.dir===m.id),ps=P.filter(p=>p.a.includes(m.id)).sort((a,b)=>b.y-a.y);
+ dlg.innerHTML=`<div class="dh"><span class="av" style="background:${t.color}">${esc(ini(m.name))}</span><div><h3 id="dname" style="margin:0">Pr. ${esc(m.name)}</h3><p>${esc(m.grade)}</p><p>${esc(t.name)}</p></div><button class="x" aria-label="Fermer">×</button></div>
+ <div class="db"><p><b>Thématique :</b> ${esc(m.dom)}</p><h3>Doctorants encadrés</h3>${ds.length?'<ul>'+ds.map(d=>`<li>${esc(d.name)} — ${esc(d.sub)}</li>`).join('')+'</ul>':'<p class="note">À compléter.</p>'}
+ <h3>Publications</h3>${ps.length?'<ul>'+ps.map(p=>`<li>${esc(p.t)}, <i>${esc(p.v)}</i>, ${esc(p.y)}</li>`).join('')+'</ul>':'<p class="note">À importer depuis Google Scholar ou ResearchGate.</p>'}</div>`;
+ dlg.showModal()});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
+
+/* barres */
+const bars=(el,rows)=>{if(!rows.length){$(el).innerHTML='<p class="note">Pas encore de données.</p>';return}const mx=Math.max(...rows.map(r=>r[1]));$(el).innerHTML=rows.map(([k,n])=>`<div class="row"><span>${esc(k)}</span><div style="width:${n/mx*100}%"></div><b>${n}</b></div>`).join('')};
+const count=(arr,f)=>{const c={};arr.forEach(x=>{const k=f(x);if(k!=='')c[k]=(c[k]||0)+1});return c};
+{const c=count(D,d=>d.year);bars('dbars',Object.keys(c).sort().map(k=>[k,c[k]]))}
+{const c=count(P,p=>p.y);bars('pbars',Object.keys(c).sort().reverse().map(k=>[k,c[k]]))}
+{const c=count(P,p=>p.type);bars('tbars',Object.entries(c).sort((a,b)=>b[1]-a[1]))}
+
+/* doctorants */
+const drawD=()=>{const q=$('dq').value.toLowerCase();$('dtab').innerHTML=D.filter(d=>(d.name+' '+d.sub+' '+dirName(d.dir)).toLowerCase().includes(q)).map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${esc(d.sub)}</td><td>${esc(dirName(d.dir))}</td><td>${d.year?`<span class="tag">${esc(d.year)}</span>`:'à compléter'}</td></tr>`).join('')||'<tr><td colspan="4">Aucun résultat.</td></tr>'};
+$('dq').addEventListener('input',drawD);drawD();
+
+/* publications */
+const years=[...new Set(P.map(p=>p.y))].sort((a,b)=>b-a),types=[...new Set(P.map(p=>p.type))];
+$('py').innerHTML='<option value="">Toutes les années</option>'+years.map(y=>`<option>${esc(y)}</option>`).join('');
+$('pt').innerHTML='<option value="">Tous les types</option>'+types.map(t=>`<option>${esc(t)}</option>`).join('');
+const drawP=()=>{if(!P.length){$('pcnt').textContent='';$('plist').innerHTML='<div class="empty"><h3>Publications à importer</h3><p>Les articles, communications, chapitres et brevets des membres apparaîtront ici, triés par année.</p><p>Source prévue : les profils Google Scholar ou ResearchGate des seize enseignants-chercheurs.</p></div>';return}
+ const q=$('pq').value.toLowerCase(),y=$('py').value,t=$('pt').value;
+ const r=P.filter(p=>(!y||p.y==y)&&(!t||p.type===t)&&(p.t+' '+p.v+' '+p.a.map(dirName).join(' ')).toLowerCase().includes(q)).sort((a,b)=>b.y-a.y);
+ $('pcnt').textContent=r.length+' publication'+(r.length>1?'s':'');
+ $('plist').innerHTML=r.map(p=>`<div class="pub"><b>${esc(p.t)}</b><p>${esc(p.a.map(dirName).join(', '))}</p><p><i>${esc(p.v)}</i> · <span class="y">${esc(p.y)}</span></p><p style="margin-top:8px"><span class="tag">${esc(p.type)}</span></p></div>`).join('')};
+['pq','py','pt'].forEach(i=>$(i).addEventListener('input',drawP));drawP();
+
+/* séminaires */
+const up=S.filter(s=>pd(s.d)>=today).sort((a,b)=>pd(a.d)-pd(b.d)),past=S.filter(s=>pd(s.d)<today).sort((a,b)=>pd(b.d)-pd(a.d));
+if(up[0]){const n=up[0],d=pd(n.d);$('snext').innerHTML=`<div class="next"><div class="date"><b>${d.getDate()}</b><span>${MO[d.getMonth()]} ${d.getFullYear()}</span></div><div><p>Prochain séminaire · 14 h 30</p><h3>${esc(n.t)}</h3><p>${esc(n.who)}</p></div></div>`}
+const li=a=>a.map(s=>`<div class="item"><time>${fd(s.d)}</time><div><b>${esc(s.t)}</b><span>${esc(s.who)}</span></div></div>`).join('')||'<p class="note">Aucun.</p>';
+$('sup').innerHTML=li(up.slice(1));$('spast').innerHTML=li(past);
+
+/* événements */
+const art=i=>{const c=['#ff6b4a','#3fb6c9','#f4c95d','#9fd3df'][i%4];return `<svg viewBox="0 0 320 120" aria-hidden="true"><rect width="320" height="120" fill="#0b3b4f"/><circle cx="${250-i*30}" cy="${40+i*8}" r="58" fill="${c}" opacity=".9"/><circle cx="${60+i*25}" cy="110" r="70" fill="#1a6680"/><rect x="20" y="22" width="${90+i*10}" height="8" rx="4" fill="#fff" opacity=".8"/><rect x="20" y="38" width="60" height="8" rx="4" fill="#fff" opacity=".45"/></svg>`};
+$('evs').innerHTML=E.sort((a,b)=>pd(b.d)-pd(a.d)).map((e,i)=>`<article class="ev">${art(i)}<div><span class="tag">${esc(e.k)}</span> <span class="note">${fd(e.d)}${pd(e.d)<today?' · passé':''}</span><h3 style="margin-top:10px">${esc(e.t)}</h3><p>${esc(e.x)}</p></div></article>`).join('');
+
+/* navigation */
+const nav=()=>{const h=location.hash.slice(1)||'accueil';document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h))};
+addEventListener('hashchange',nav);nav();
+}
+</script>
+</body>
+</html>
