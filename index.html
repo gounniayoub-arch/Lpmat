@@ -75,6 +75,32 @@ nav a[aria-current]{color:#fff;box-shadow:inset 0 -3px 0 var(--acc)}
 </div></section>
 
 <style>
+#une{padding-block:clamp(28px,4vw,48px)}
+.une{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start;background:var(--pale);border-radius:20px;padding:clamp(20px,3vw,32px);border-left:6px solid var(--acc)}
+.une .kick{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 6px}
+.une h2{margin:0 0 8px}
+.une .meta{color:var(--mute);margin:0 0 16px;font-weight:500}
+.talks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.talk{background:var(--card);border-radius:14px;padding:16px 18px}
+.talk b{display:block;line-height:1.35;margin-bottom:6px}
+.talk span{display:block;color:var(--mute);font-size:14px}
+@media(max-width:700px){.une{grid-template-columns:1fr}}
+</style>
+<section id="une" class="band"><div class="wrap">
+  <div class="une">
+    <div class="date"><b>22</b><span>déc. 2026</span></div>
+    <div>
+      <p class="kick">À la une · Journée scientifique</p>
+      <h2>Matériaux &amp; Énergie</h2>
+      <p class="meta">Mardi 22 décembre 2026, à partir de 9h30 · Amphi Sayouti, Faculté des Sciences Aïn Chock</p>
+      <div class="talks">
+        <div class="talk"><b lang="en">Materials Design for Green Hydrogen Production and Storage: From First-Principles Calculations to AI-Driven Discovery</b><span>Pr Abdelilah Benyoussef</span><span>Académie Hassan II des Sciences et Techniques</span></div>
+        <div class="talk"><b>Les matériaux avancés pour le bâtiment</b><span>Pr Mustapha El Alami</span><span>LPMAT, Université Hassan II de Casablanca</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+<style>
 .teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .team{background:var(--pale);border-radius:16px;padding:22px}
 .team .dot{width:14px;height:14px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:-1px}
@@ -109,7 +135,6 @@ nav a[aria-current]{color:#fff;box-shadow:inset 0 -3px 0 var(--acc)}
   <p class="lead">Seize enseignants-chercheurs. Touchez un nom pour voir son profil et ses doctorants.</p>
   <div class="bar" id="mfil"></div>
   <div class="grid" id="mgrid"></div>
-  <p class="note" style="margin-top:16px">Membres trouvés sur ResearchGate ; grades et liste complète à fournir par le laboratoire.</p>
 </div></section>
 
 <style>
@@ -132,7 +157,6 @@ th{font-size:14px;color:var(--mute);font-weight:600}
     <p class="lead">Les thèses en cours au laboratoire, avec leur directeur et l'année de première inscription.</p>
     <div class="bar"><input class="search" id="dq" type="search" placeholder="Rechercher un doctorant ou un sujet" aria-label="Rechercher un doctorant"></div>
     <table class="stack"><thead><tr><th>Doctorant</th><th>Sujet de thèse</th><th>Directeur</th><th>Inscription</th></tr></thead><tbody id="dtab"></tbody></table>
-    <p class="note">Liste incomplète : sujets et directeurs à confirmer.</p>
   </div>
   <aside class="side">
     <h3>Doctorants par année d'inscription</h3>
@@ -188,13 +212,12 @@ select{min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(
 </style>
 <section class="band" id="seminaires"><div class="wrap">
   <h2>Séminaires du laboratoire</h2>
-  <p class="lead">Un séminaire par mois (jour, heure et salle à confirmer), ouvert aux étudiants de master et aux collègues.</p>
+  <p class="lead">Les séminaires du laboratoire, ouverts aux étudiants de master et aux collègues.</p>
   <div id="snext"></div>
   <div class="cols">
     <div><h3>À venir</h3><div class="list" id="sup"></div></div>
     <div><h3>Passés</h3><div class="list" id="spast"></div></div>
   </div>
-  <p class="note" style="margin-top:16px">Programme d'exemple, à remplacer par le vrai calendrier.</p>
 </div></section>
 
 <style>
@@ -209,7 +232,6 @@ select{min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(
   <h2>Événements</h2>
   <p class="lead">Colloques, journées doctorales, soutenances et écoles d'été organisés ou co-organisés par le laboratoire.</p>
   <div class="grid" id="evs"></div>
-  <p class="note" style="margin-top:16px">Événements d'exemple, à remplacer.</p>
 </div></section>
 
 <style>
@@ -232,7 +254,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <dt>Téléphone</dt><dd>à compléter</dd>
   </dl>
 </div></section>
-<footer class="band" style="padding-block:24px"><div class="wrap"><span>© 2026 LPMAT · FSAC · Université Hassan II de Casablanca</span><span>Version de travail</span></div></footer>
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>© 2026 LPMAT · FSAC · Université Hassan II de Casablanca</span></div></footer>
 
 <style>
 dialog{border:0;border-radius:18px;padding:0;max-width:min(640px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0007}
@@ -257,30 +279,20 @@ const TEAMS=[
  {id:'D',name:'Quatrième équipe',resp:'',color:'#9fd3df',desc:'Intitulé et thématiques à compléter.'}];
 /* [id, nom, grade, axe, thématique, directeur] — compléter jusqu'à 16 */
 const M=[
- ['m1','Reda Moubah','Directeur du laboratoire','A','Magnétisme, couches minces',true],
- ['m2','Hassan Lassri','Grade à compléter','A','Matériaux magnétiques, couches minces'],
- ['m3','Zineb Yamkane','Responsable de l\'équipe Magnétisme','A','Hexaferrites, composites oxydes'],
- ['m5','Meryem Moutatouia','Grade à compléter','B','Verres phosphatés, pérovskites'],
- ['m6','Mustapha El Alami','Grade à compléter','C','Thermique, convection naturelle'],
- ['m7','Ayoub Gounni','Responsable de l\'équipe Thermique','C','Thermique du bâtiment, transferts thermiques']
+ ['m7','Ayoub Gounni','Responsable de l\'équipe Thermique','C','Thermique du bâtiment, transferts thermiques'],
+ ['m3','Zineb Yamkane','Responsable de l\'équipe Magnétisme','A','Magnétisme'],
+ ['m6','Mustapha El Alami','Grade à compléter','C','Matériaux avancés pour le bâtiment']
 ].map(([id,name,grade,team,dom,dir])=>({id,name,grade,team,dom,dir}));
 const TOTAL=16;
 /* [nom, sujet, id du directeur ou '', année d'inscription ou ''] */
 const D=[
- ['Mohamed Sadik','Hexaferrites de calcium substituées au lanthane (à confirmer)','',''],
- ['Soukaina Elkhouad','Hexaferrites de type M à forte coercivité (à confirmer)','','']
 ].map(([name,sub,dir,year])=>({name,sub,dir,year}));
 /* [titre, [ids des auteurs membres], revue, année, type] */
 const P=[];
 const S=[
- ['2026-11-19','Couches minces magnétiques : élaboration et caractérisation','Intervenant à confirmer'],
- ['2026-12-17','Transferts thermiques en convection naturelle','Intervenant à confirmer'],
- ['2027-01-21','Matériaux d\'électrode pour batteries sodium-ion','Intervenant à confirmer'],
- ['2027-02-18','Calculs ab initio pour le stockage de l\'hydrogène','Intervenant à confirmer']
 ].map(([d,t,who])=>({d,t,who}));
 const E=[
- ['2027-04-22','Colloque','Journées scientifiques du LPMAT','Présentation des travaux des trois axes et conférences invitées.'],
- ['2027-02-05','Journée doctorale','Journée des doctorants','Chaque doctorant présente l\'avancement de sa thèse.']
+ ['2026-12-22','Journée scientifique','Matériaux & Énergie','Deux conférences : Pr Abdelilah Benyoussef (Académie Hassan II des Sciences et Techniques) sur la conception de matériaux pour la production et le stockage de l\'hydrogène vert, et Pr Mustapha El Alami (LPMAT) sur les matériaux avancés pour le bâtiment. Amphi Sayouti, FSAC, à partir de 9h30.']
 ].map(([d,k,t,x])=>({d,k,t,x}));
 /* ===== FIN DES DONNÉES ===== */
 
@@ -295,7 +307,7 @@ const $=id=>document.getElementById(id);
 const dirName=id=>byId[id]?byId[id].name:'à compléter';
 
 $('figs').innerHTML=[[TOTAL,'enseignants-chercheurs'],[TEAMS.length,'équipes de recherche'],['FSAC','Université Hassan II']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
-$('cdir').textContent='Pr. '+(M.find(m=>m.dir)||M[0]).name;
+$('cdir').textContent=(M.find(m=>m.dir)?'Pr. '+M.find(m=>m.dir).name:'à compléter');
 
 /* illustration : matériau avancé au service de l'énergie */
 {
@@ -352,7 +364,7 @@ $('mgrid').addEventListener('click',e=>{const b=e.target.closest('button.mem');i
  const ds=D.filter(d=>d.dir===m.id),ps=P.filter(p=>p.a.includes(m.id)).sort((a,b)=>b.y-a.y);
  dlg.innerHTML=`<div class="dh"><span class="av" style="background:${t.color}">${esc(ini(m.name))}</span><div><h3 id="dname" style="margin:0">Pr. ${esc(m.name)}</h3><p>${esc(m.grade)}</p><p>${esc(t.name)}</p></div><button class="x" aria-label="Fermer">×</button></div>
  <div class="db"><p><b>Thématique :</b> ${esc(m.dom)}</p><h3>Doctorants encadrés</h3>${ds.length?'<ul>'+ds.map(d=>`<li>${esc(d.name)} — ${esc(d.sub)}</li>`).join('')+'</ul>':'<p class="note">À compléter.</p>'}
- <h3>Publications</h3>${ps.length?'<ul>'+ps.map(p=>`<li>${esc(p.t)}, <i>${esc(p.v)}</i>, ${esc(p.y)}</li>`).join('')+'</ul>':'<p class="note">À importer depuis Google Scholar ou ResearchGate.</p>'}</div>`;
+ <h3>Publications</h3>${ps.length?'<ul>'+ps.map(p=>`<li>${esc(p.t)}, <i>${esc(p.v)}</i>, ${esc(p.y)}</li>`).join('')+'</ul>':'<p class="note">À compléter.</p>'}</div>`;
  dlg.showModal()});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
 
@@ -364,14 +376,14 @@ const count=(arr,f)=>{const c={};arr.forEach(x=>{const k=f(x);if(k!=='')c[k]=(c[
 {const c=count(P,p=>p.type);bars('tbars',Object.entries(c).sort((a,b)=>b[1]-a[1]))}
 
 /* doctorants */
-const drawD=()=>{const q=$('dq').value.toLowerCase();$('dtab').innerHTML=D.filter(d=>(d.name+' '+d.sub+' '+dirName(d.dir)).toLowerCase().includes(q)).map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${esc(d.sub)}</td><td>${esc(dirName(d.dir))}</td><td>${d.year?`<span class="tag">${esc(d.year)}</span>`:'à compléter'}</td></tr>`).join('')||'<tr><td colspan="4">Aucun résultat.</td></tr>'};
+const drawD=()=>{const q=$('dq').value.toLowerCase();$('dtab').innerHTML=D.filter(d=>(d.name+' '+d.sub+' '+dirName(d.dir)).toLowerCase().includes(q)).map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${esc(d.sub)}</td><td>${esc(dirName(d.dir))}</td><td>${d.year?`<span class="tag">${esc(d.year)}</span>`:'à compléter'}</td></tr>`).join('')||(D.length?'<tr><td colspan="4">Aucun résultat.</td></tr>':'<tr><td colspan="4">La liste des doctorants sera publiée prochainement.</td></tr>')};
 $('dq').addEventListener('input',drawD);drawD();
 
 /* publications */
 const years=[...new Set(P.map(p=>p.y))].sort((a,b)=>b-a),types=[...new Set(P.map(p=>p.type))];
 $('py').innerHTML='<option value="">Toutes les années</option>'+years.map(y=>`<option>${esc(y)}</option>`).join('');
 $('pt').innerHTML='<option value="">Tous les types</option>'+types.map(t=>`<option>${esc(t)}</option>`).join('');
-const drawP=()=>{if(!P.length){$('pcnt').textContent='';$('plist').innerHTML='<div class="empty"><h3>Publications à importer</h3><p>Les articles, communications, chapitres et brevets des membres apparaîtront ici, triés par année.</p><p>Source prévue : les profils Google Scholar ou ResearchGate des seize enseignants-chercheurs.</p></div>';return}
+const drawP=()=>{if(!P.length){$('pcnt').textContent='';$('plist').innerHTML='<div class="empty"><h3>Publications à venir</h3><p>Les articles, communications, chapitres et brevets des membres apparaîtront ici, triés par année.</p></div>';return}
  const q=$('pq').value.toLowerCase(),y=$('py').value,t=$('pt').value;
  const r=P.filter(p=>(!y||p.y==y)&&(!t||p.type===t)&&(p.t+' '+p.v+' '+p.a.map(dirName).join(' ')).toLowerCase().includes(q)).sort((a,b)=>b.y-a.y);
  $('pcnt').textContent=r.length+' publication'+(r.length>1?'s':'');
@@ -381,7 +393,7 @@ const drawP=()=>{if(!P.length){$('pcnt').textContent='';$('plist').innerHTML='<d
 /* séminaires */
 const up=S.filter(s=>pd(s.d)>=today).sort((a,b)=>pd(a.d)-pd(b.d)),past=S.filter(s=>pd(s.d)<today).sort((a,b)=>pd(b.d)-pd(a.d));
 if(up[0]){const n=up[0],d=pd(n.d);$('snext').innerHTML=`<div class="next"><div class="date"><b>${d.getDate()}</b><span>${MO[d.getMonth()]} ${d.getFullYear()}</span></div><div><p>Prochain séminaire · 14 h 30</p><h3>${esc(n.t)}</h3><p>${esc(n.who)}</p></div></div>`}
-const li=a=>a.map(s=>`<div class="item"><time>${fd(s.d)}</time><div><b>${esc(s.t)}</b><span>${esc(s.who)}</span></div></div>`).join('')||'<p class="note">Aucun.</p>';
+const li=a=>a.map(s=>`<div class="item"><time>${fd(s.d)}</time><div><b>${esc(s.t)}</b><span>${esc(s.who)}</span></div></div>`).join('')||'<p class="note">Aucun séminaire pour le moment.</p>';
 $('sup').innerHTML=li(up.slice(1));$('spast').innerHTML=li(past);
 
 /* événements */
