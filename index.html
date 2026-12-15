@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Site du LPMAT</title>
-<meta name="claude:search" content="Site web du laboratoire de physique des matériaux avancés et thermique, laboratoire de recherche universitaire : accueil, équipes, enseignants-chercheurs, doctorants, publications scientifiques, séminaires et événements. On parcourt les membres, on filtre les publications par année et par type, on consulte l'agenda des séminaires. Style institutionnel moderne, bandeau bleu pétrole avec une multicouche magnétique illustrée et accents corail.">
+<meta name="claude:search" content="Site web du laboratoire de physique des matériaux avancés et thermique, laboratoire de recherche universitaire : accueil, équipes, enseignants-chercheurs, doctorants, publications scientifiques, séminaires et événements. On parcourt les membres, on filtre les publications par année et par type, on consulte l'agenda des séminaires. Style institutionnel moderne, bandeau bleu pétrole avec un réseau cristallin relié à l’énergie solaire, à l’hydrogène, au stockage et au bâtiment et accents corail.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -67,11 +67,11 @@ nav a[aria-current]{color:#fff;box-shadow:inset 0 -3px 0 var(--acc)}
 <section id="accueil" class="band"><div class="wrap hero">
   <div>
     <h1>Laboratoire de Physique des Matériaux Avancés et Thermique</h1>
-    <p>Le LPMAT rassemble seize enseignants-chercheurs et leurs doctorants au Département de Physique de la Faculté des Sciences Aïn Chock, Université Hassan II de Casablanca. Il est organisé en quatre équipes de recherche, dont les travaux portent notamment sur le magnétisme et les couches minces, les matériaux pour l'énergie et les transferts thermiques.</p>
+    <p>Le LPMAT rassemble seize enseignants-chercheurs et leurs doctorants au Département de Physique de la Faculté des Sciences Aïn Chock, Université Hassan II de Casablanca. Organisé en quatre équipes de recherche, il consacre ses travaux aux matériaux avancés pour l'énergétique, de leur élaboration et leur caractérisation jusqu'à leurs applications thermiques et énergétiques.</p>
     <div class="figs" id="figs"></div>
     <div class="cta"><a class="btn" href="#membres">Les membres</a><a class="btn ghost" href="#publications">Production scientifique</a></div>
   </div>
-  <svg id="net" viewBox="0 0 560 440" role="img" aria-label="Multicouche magnétique traversée par un flux de chaleur"></svg>
+  <svg id="net" viewBox="0 0 560 440" role="img" aria-label="Matériau avancé au cœur de l’énergie solaire, de l’hydrogène, du stockage et de la thermique du bâtiment"></svg>
 </div></section>
 
 <style>
@@ -84,7 +84,7 @@ nav a[aria-current]{color:#fff;box-shadow:inset 0 -3px 0 var(--acc)}
 </style>
 <section class="band" id="equipes"><div class="wrap">
   <h2>Quatre équipes de recherche</h2>
-  <p class="lead">Intitulés provisoires, déduits des publications : noms officiels des équipes et responsables à confirmer.</p>
+  <p class="lead">Le laboratoire compte quatre équipes de recherche, chacune animée par un responsable.</p>
   <div class="teams" id="teams"></div>
 </div></section>
 
@@ -251,17 +251,18 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ===== DONNÉES DU LABORATOIRE ===== */
 const TEAMS=[
- {id:'A',name:'Magnétisme et couches minces',color:'#ff6b4a',desc:'Multicouches magnétiques, hexaferrites de type M, manganites, effet magnétocalorique.'},
- {id:'B',name:'Matériaux pour l\'énergie',color:'#3fb6c9',desc:'Matériaux pour batteries sodium-ion, hydrures pour le stockage de l\'hydrogène, verres et propriétés optiques.'},
- {id:'C',name:'Thermique et transferts',color:'#f4c95d',desc:'Convection naturelle, transferts thermiques, simulation numérique validée par l\'expérience.'},
- {id:'D',name:'Quatrième équipe',color:'#9fd3df',desc:'Intitulé et thématiques à compléter.'}];
+ {id:'C',name:'Thermique',resp:'Pr. Ayoub Gounni',color:'#f4c95d',desc:'Transferts thermiques, convection naturelle, efficacité énergétique des bâtiments, simulation numérique validée par l\'expérience.'},
+ {id:'A',name:'Magnétisme',resp:'Pr. Zineb Yamkane',color:'#ff6b4a',desc:'Matériaux magnétiques, couches minces, hexaferrites de type M, effet magnétocalorique.'},
+ {id:'B',name:'Matériaux pour l\'énergie',resp:'',color:'#3fb6c9',desc:'Matériaux pour batteries, hydrures pour le stockage de l\'hydrogène, verres et propriétés optiques.'},
+ {id:'D',name:'Quatrième équipe',resp:'',color:'#9fd3df',desc:'Intitulé et thématiques à compléter.'}];
 /* [id, nom, grade, axe, thématique, directeur] — compléter jusqu'à 16 */
 const M=[
  ['m1','Reda Moubah','Directeur du laboratoire','A','Magnétisme, couches minces',true],
  ['m2','Hassan Lassri','Grade à compléter','A','Matériaux magnétiques, couches minces'],
- ['m3','Z. Yamkane','Grade à compléter','A','Hexaferrites, composites oxydes'],
+ ['m3','Zineb Yamkane','Responsable de l\'équipe Magnétisme','A','Hexaferrites, composites oxydes'],
  ['m5','Meryem Moutatouia','Grade à compléter','B','Verres phosphatés, pérovskites'],
- ['m6','Mustapha El Alami','Grade à compléter','C','Thermique, convection naturelle']
+ ['m6','Mustapha El Alami','Grade à compléter','C','Thermique, convection naturelle'],
+ ['m7','Ayoub Gounni','Responsable de l\'équipe Thermique','C','Thermique du bâtiment, transferts thermiques']
 ].map(([id,name,grade,team,dom,dir])=>({id,name,grade,team,dom,dir}));
 const TOTAL=16;
 /* [nom, sujet, id du directeur ou '', année d'inscription ou ''] */
@@ -296,33 +297,46 @@ const dirName=id=>byId[id]?byId[id].name:'à compléter';
 $('figs').innerHTML=[[TOTAL,'enseignants-chercheurs'],[TEAMS.length,'équipes de recherche'],['FSAC','Université Hassan II']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
 $('cdir').textContent='Pr. '+(M.find(m=>m.dir)||M[0]).name;
 
-/* illustration : multicouche et flux de chaleur */
+/* illustration : matériau avancé au service de l'énergie */
 {
- const P2=(x,y)=>x+','+y;
- let s='<defs><radialGradient id="g" cx="50%" cy="40%"><stop offset="0" stop-color="#1a6680"/><stop offset="1" stop-color="#0b3b4f"/></radialGradient><linearGradient id="h" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6b4a"/><stop offset="1" stop-color="#f4c95d" stop-opacity="0"/></linearGradient></defs>';
+ let s='<defs><radialGradient id="g" cx="50%" cy="40%"><stop offset="0" stop-color="#1a6680"/><stop offset="1" stop-color="#0b3b4f"/></radialGradient><radialGradient id="sun" cx="50%" cy="50%"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f4c95d"/></radialGradient><linearGradient id="h" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6b4a"/><stop offset="1" stop-color="#f4c95d" stop-opacity="0"/></linearGradient></defs>';
  s+='<circle cx="280" cy="220" r="212" fill="url(#g)"/>';
- s+='<ellipse cx="270" cy="372" rx="190" ry="30" fill="#04141c" opacity=".35"/>';
- const L=[['#2a5566','#1d4352','#163745'],['#ff8a6e','#ff6b4a','#d9553a'],['#cfe3e8','#a9c9d1','#8fb4be'],['#ff8a6e','#ff6b4a','#d9553a'],['#cfe3e8','#a9c9d1','#8fb4be'],['#ff8a6e','#ff6b4a','#d9553a']];
- const th=[40,18,14,18,14,18];
- let y=290;const tops=[];
- for(let i=0;i<L.length;i++){y-=th[i];tops.push([y,th[i]])}
- for(let i=0;i<L.length;i++){const[yy,t]=tops[i],[top,lf,rt]=L[i];
-  const l=[90,yy],bk=[270,yy-78],r=[450,yy],f=[270,yy+78];
-  s+=`<polygon points="${P2(...l)} ${P2(...f)} ${P2(f[0],f[1]+t)} ${P2(l[0],l[1]+t)}" fill="${lf}"/>`;
-  s+=`<polygon points="${P2(...f)} ${P2(...r)} ${P2(r[0],r[1]+t)} ${P2(f[0],f[1]+t)}" fill="${rt}"/>`;
-  s+=`<polygon points="${P2(...l)} ${P2(...bk)} ${P2(...r)} ${P2(...f)}" fill="${top}"/>`;
- }
- const[yt]=tops[tops.length-1];
- for(let u=.2;u<.9;u+=.2)for(let v=.2;v<.9;v+=.2){const x=90+u*180+v*180,yy=yt-u*78+v*78;
-  s+=`<g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"><path d="M${x} ${yy} v-30"/><path d="M${x-6} ${yy-23} l6 -8 l6 8"/></g><circle cx="${x}" cy="${yy}" r="3.5" fill="#fff"/>`}
- for(let k=0;k<3;k++){const x=478+k*20;s+=`<path d="M${x} 330 q12 -20 0 -40 t0 -40 t0 -40 t0 -40 t0 -40" stroke="url(#h)" stroke-width="5" fill="none" stroke-linecap="round"/>`}
- s+='<g font-family="Inter,sans-serif" font-size="13" fill="#cfe3e8"><text x="18" y="70">spins alignés</text><path d="M70 78 L150 150" stroke="#cfe3e8" stroke-width="1"/><text x="20" y="318">substrat</text><path d="M75 312 L118 300" stroke="#cfe3e8" stroke-width="1"/><text x="20" y="262">couches</text><text x="20" y="278">magnétiques</text><path d="M100 262 L125 238" stroke="#cfe3e8" stroke-width="1"/><text x="452" y="352" text-anchor="start">flux de chaleur</text></g>';
+ // orbite
+ s+='<ellipse cx="280" cy="230" rx="196" ry="150" fill="none" stroke="#cfe3e8" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="4 7"/>';
+ // réseau cristallin isométrique au centre
+ const c=[272,226],e=88,iso=(x,y,z)=>[c[0]+x*e*1.05+y*e*0.5,c[1]-z*e*1.05-y*e*0.32];
+ const V=[];for(const x of[-.5,.5])for(const y of[-.5,.5])for(const z of[-.5,.5])V.push([x,y,z]);
+ const E=[];for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){const d=V[i].reduce((t,v,k)=>t+Math.abs(v-V[j][k]),0);if(d===1)E.push([i,j])}
+ s+='<ellipse cx="290" cy="306" rx="125" ry="18" fill="#04141c" opacity=".35"/>';
+ s+='<g stroke="#a9c9d1" stroke-width="3" stroke-linecap="round">'+E.map(([i,j])=>{const p=iso(...V[i]),q=iso(...V[j]);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`}).join('')+'</g>';
+ const ce=iso(0,0,0);
+ s+='<g stroke="#ff6b4a" stroke-width="2" stroke-opacity=".7">'+V.map(v=>{const p=iso(...v);return `<line x1="${ce[0]}" y1="${ce[1]}" x2="${p[0]}" y2="${p[1]}"/>`}).join('')+'</g>';
+ const at=v=>{const p=iso(...v);return `<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="#cfe3e8" stroke="#0b3b4f" stroke-width="2"/><circle cx="${p[0]-4}" cy="${p[1]-4}" r="4" fill="#fff"/>`};
+ V.filter(v=>v[1]>0).forEach(v=>s+=at(v));
+ s+=`<circle cx="${ce[0]}" cy="${ce[1]}" r="20" fill="#ff6b4a" stroke="#fff" stroke-width="2.5"/>`;
+ V.filter(v=>v[1]<0).forEach(v=>s+=at(v));
+ // soleil (en haut à gauche) + rayons vers le matériau
+ s+='<g><circle cx="118" cy="104" r="30" fill="url(#sun)"/>';
+ for(let k=0;k<12;k++){const a=k*Math.PI/6;s+=`<line x1="${118+Math.cos(a)*38}" y1="${104+Math.sin(a)*38}" x2="${118+Math.cos(a)*48}" y2="${104+Math.sin(a)*48}" stroke="#f4c95d" stroke-width="3" stroke-linecap="round"/>`}
+ s+='</g><g stroke="#f4c95d" stroke-width="2" stroke-dasharray="6 6" fill="none"><path d="M152 132 L218 178"/><path d="M146 146 L206 196"/></g>';
+ // molécule H2 (en haut à droite)
+ s+='<g><line x1="420" y1="96" x2="462" y2="96" stroke="#fff" stroke-width="5"/><circle cx="418" cy="96" r="18" fill="#fff"/><circle cx="464" cy="96" r="18" fill="#fff"/><text x="418" y="101" font-family="Manrope,Inter,sans-serif" font-weight="800" font-size="15" fill="#0b3b4f" text-anchor="middle">H</text><text x="464" y="101" font-family="Manrope,Inter,sans-serif" font-weight="800" font-size="15" fill="#0b3b4f" text-anchor="middle">H</text></g>';
+ s+='<path d="M408 124 Q380 160 350 178" stroke="#cfe3e8" stroke-width="2" fill="none" stroke-dasharray="6 6"/><path d="M356 170 l-8 9 l12 1" stroke="#cfe3e8" stroke-width="2" fill="none"/>';
+ // bâtiment (en bas à droite) avec flux de chaleur
+ s+='<g transform="translate(408 300)"><polygon points="0,0 46,-34 92,0" fill="#ff6b4a"/><rect x="8" y="0" width="76" height="56" fill="#cfe3e8"/><rect x="8" y="0" width="7" height="56" fill="#f4c95d"/><rect x="77" y="0" width="7" height="56" fill="#f4c95d"/><rect x="26" y="14" width="16" height="16" fill="#0b3b4f"/><rect x="52" y="14" width="16" height="16" fill="#0b3b4f"/><rect x="38" y="36" width="16" height="20" fill="#0b3b4f"/></g>';
+ for(let k=0;k<3;k++){const x=512+k*14;s+=`<path d="M${x} 352 q9 -14 0 -28 t0 -28 t0 -28" stroke="url(#h)" stroke-width="4" fill="none" stroke-linecap="round"/>`}
+ s+='<path d="M398 318 Q370 300 350 282" stroke="#cfe3e8" stroke-width="2" fill="none" stroke-dasharray="6 6"/>';
+ // batterie / stockage (en bas à gauche)
+ s+='<g transform="translate(78 300)"><rect x="0" y="0" width="74" height="40" rx="7" fill="none" stroke="#cfe3e8" stroke-width="3"/><rect x="74" y="12" width="7" height="16" rx="2" fill="#cfe3e8"/><rect x="6" y="6" width="18" height="28" rx="3" fill="#ff6b4a"/><rect x="28" y="6" width="18" height="28" rx="3" fill="#ff6b4a"/><rect x="50" y="6" width="18" height="28" rx="3" fill="#ff6b4a" opacity=".35"/></g>';
+ s+='<path d="M162 312 Q192 296 214 280" stroke="#cfe3e8" stroke-width="2" fill="none" stroke-dasharray="6 6"/>';
+ // libellés
+ s+='<g font-family="Inter,sans-serif" font-size="13" fill="#cfe3e8"><text x="118" y="168" text-anchor="middle">énergie solaire</text><text x="441" y="140" text-anchor="middle">hydrogène</text><text x="454" y="378" text-anchor="middle">bâtiment &amp; thermique</text><text x="118" y="362" text-anchor="middle">stockage d’énergie</text><text x="280" y="378" text-anchor="middle" fill="#fff" font-weight="600">matériau avancé</text></g>';
  $('net').innerHTML=s;
 }
 
 /* axes */
 $('teams').innerHTML=TEAMS.map(t=>{const ms=M.filter(m=>m.team===t.id);
- return `<div class="team"><h3><span class="dot" style="background:${t.color}"></span>${esc(t.name)}</h3><p>${esc(t.desc)}</p><small>${ms.length?esc(ms.map(m=>m.name).join(', ')):'Membres à préciser'}</small></div>`}).join('');
+ return `<div class="team"><h3><span class="dot" style="background:${t.color}"></span>${esc(t.name)}</h3><p><b>Responsable :</b> ${t.resp?esc(t.resp):'à compléter'}</p><p>${esc(t.desc)}</p><small>${ms.length?esc(ms.map(m=>m.name).join(', ')):'Membres à préciser'}</small></div>`}).join('');
 
 /* membres */
 let mf='all';
